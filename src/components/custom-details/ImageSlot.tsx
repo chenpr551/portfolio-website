@@ -1,7 +1,30 @@
 import Image from "next/image";
 
-function isGif(src: string) {
-  return src.toLowerCase().endsWith(".gif");
+/** Last-resort alt text: "gamemaker-objects.webp" -> "gamemaker objects". */
+function humanize(filename: string) {
+  return filename.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ");
+}
+
+function isVideo(src: string) {
+  return /\.(mp4|webm)$/i.test(src);
+}
+
+/** Looping muted clip standing in for what used to be a GIF. The poster is
+ * the same basename with a .webp extension, generated alongside the clip. */
+function LoopVideo({ src, label }: { src: string; label: string }) {
+  return (
+    <video
+      src={src}
+      poster={src.replace(/\.(mp4|webm)$/i, ".webp")}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      className="h-full w-full object-cover"
+    />
+  );
 }
 
 export function ImageSlot({
@@ -25,15 +48,10 @@ export function ImageSlot({
     if (variant === "bg") {
       return (
         <div className={`absolute inset-0 overflow-hidden ${className}`}>
-          {isGif(src) ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={src}
-              alt={alt ?? filename}
-              className="h-full w-full object-cover"
-            />
+          {isVideo(src) ? (
+            <LoopVideo src={src} label={alt ?? note ?? humanize(filename)} />
           ) : (
-            <Image src={src} alt={alt ?? filename} fill sizes="100vw" className="object-cover" />
+            <Image src={src} alt={alt ?? note ?? humanize(filename)} fill sizes="100vw" className="object-cover" />
           )}
         </div>
       );
@@ -42,17 +60,12 @@ export function ImageSlot({
       <div
         className={`relative overflow-hidden border border-line bg-bg-alt ${aspect} ${className}`}
       >
-        {isGif(src) ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={src}
-            alt={alt ?? filename}
-            className="h-full w-full object-cover"
-          />
+        {isVideo(src) ? (
+          <LoopVideo src={src} label={alt ?? note ?? humanize(filename)} />
         ) : (
           <Image
             src={src}
-            alt={alt ?? filename}
+            alt={alt ?? note ?? humanize(filename)}
             fill
             sizes="(min-width: 1400px) 700px, 100vw"
             className="object-cover"

@@ -18,6 +18,7 @@ export function PatrolDetail({ images = {} }: { images?: Record<string, string |
           filename={PATROL_ASSETS["still-1"]}
           src={images["still-1"]}
           variant="bg"
+          alt={isZh ? "Patrol 剧照" : "Patrol still"}
           className="opacity-40"
         />
         <div className="relative">
@@ -48,6 +49,7 @@ export function PatrolDetail({ images = {} }: { images?: Record<string, string |
               key={n}
               filename={PATROL_ASSETS[`still-${n}`]}
               src={images[`still-${n}`]}
+              alt={isZh ? `Patrol 剧照 ${n}` : `Patrol still ${n}`}
               aspect="aspect-[4/3]"
             />
           ))}

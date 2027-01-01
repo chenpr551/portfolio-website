@@ -128,7 +128,7 @@ export const projects: Project[] = [
           { name: "MediaPipe", caption: { zh: "人体姿态追踪", en: "Pose Tracking" }, src: "process-mediapipe.png" },
           { name: "OSC", caption: { zh: "参数传输", en: "Parameter Transmission" }, src: "process-osc.png" },
           { name: "TouchDesigner", caption: { zh: "实时处理", en: "Real-time Processing" }, src: "process-touchdesigner.png" },
-          { name: "Unity", caption: { zh: "场景生成", en: "Scene Generation" }, src: "process-unity.gif" },
+          { name: "Unity", caption: { zh: "场景生成", en: "Scene Generation" }, src: "process-unity.mp4" },
         ],
         summary: {
           zh: "参与者进入摄像头视野后，MediaPipe 实时捕捉人体姿态数据，通过 OSC 协议传输至 TouchDesigner 进行参数映射，再由 Unity 实时生成对应的虚拟家具，家具的位置与移动完全跟随参与者的身体动作。",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
               zh: "被一个与自己相似的「数字人」所吸引",
               en: 'Being drawn to an unfamiliar "digital person" who is just like you',
             },
-            src: "step-attraction.gif",
+            src: "step-attraction.mp4",
           },
           {
             title: { zh: "融合 Merge", en: "Merge" },
@@ -152,7 +152,7 @@ export const projects: Project[] = [
               zh: "当两人靠得足够近，各自的家具会跨越边界融合成一件更大的家具",
               en: "When they are close enough, the two pieces will cross their individual boundaries and merge into a larger piece of furniture",
             },
-            src: "step-merge.gif",
+            src: "step-merge.mp4",
           },
           {
             title: { zh: "消失 Disappear", en: "Disappear" },
@@ -160,7 +160,7 @@ export const projects: Project[] = [
               zh: "融合后的家具会在 20 秒后消失",
               en: "Merged furniture disappears after 20 seconds",
             },
-            src: "step-disappear.gif",
+            src: "step-disappear.mp4",
           },
         ],
         note: {
@@ -168,9 +168,9 @@ export const projects: Project[] = [
           en: 'Additionally, participants can perform a "specific pose" to switch between different styles of the same type of furniture (sofa/chair/lamp/bed)',
         },
         noteImages: [
-          { src: "style-switch-chair.gif", filename: { zh: "转椅子", en: "Chair Style" } },
-          { src: "style-switch-bed.gif", filename: { zh: "换床", en: "Bed Style" } },
-          { src: "style-switch-lamp.gif", filename: { zh: "换台灯", en: "Lamp Style" } },
+          { src: "style-switch-chair.mp4", filename: { zh: "转椅子", en: "Chair Style" } },
+          { src: "style-switch-bed.mp4", filename: { zh: "换床", en: "Bed Style" } },
+          { src: "style-switch-lamp.mp4", filename: { zh: "换台灯", en: "Lamp Style" } },
         ],
       },
     ],

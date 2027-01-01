@@ -64,6 +64,7 @@ export function Patrol2Detail({ images = {} }: { images?: Record<string, string 
               <ImageSlot
                 filename={PATROL2_ASSETS[node.key]}
                 src={images[node.key]}
+                alt={isZh ? node.zh : node.en}
                 aspect="aspect-video"
               />
               <p className="mt-2 font-display text-xs font-bold">{isZh ? node.zh : node.en}</p>

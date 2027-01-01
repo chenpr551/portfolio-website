@@ -62,8 +62,8 @@ const education: EducationItem[] = [
   },
   {
     program: { zh: "BDES(Hons) Digital Futures", en: "BDES (Hons) Digital Futures · Bachelor of Design · GPA: 83/100" },
-    org: { zh: "OCAD University, Toronto", en: "OCAD University — Aug. 2023 – Apr. 2027" },
-    period: "2023.8 – 2027.4",
+    org: { zh: "OCAD University, Toronto", en: "OCAD University — Aug. 2023 – May 2026" },
+    period: "2023.8 – 2026.5",
     focus: {
       zh: "研究方向：人、数字与物体之间的多重交互。",
       en: "Focused Area: Multi-Interaction between human, digital, and object.",
